@@ -6,6 +6,7 @@
     python main.py -c other.yaml  # 指定配置文件
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import sys
 from pathlib import Path
 
@@ -56,10 +57,13 @@ def make_job(cfg: dict, logger, storage: PriceStorage, alerter: Alerter):
         logger.info("===== 开始一轮抓取 =====")
         for route in routes:
             all_prices = []
-            for c in crawlers:
-                prices = c.safe_fetch(route.from_code, route.to_code, route.dates)
-                storage.save_many(prices)
-                all_prices.extend(prices)
+            with ThreadPoolExecutor(max_workers=crawler_cfg.get("platform_workers", 1)) as pool:
+                jobs = [pool.submit(c.safe_fetch, route.from_code, route.to_code, route.dates)
+                        for c in crawlers]
+                for future in jobs:
+                    prices = future.result()
+                    storage.save_many(prices)
+                    all_prices.extend(prices)
             alerter.check_and_alert(route, all_prices)
         logger.info("===== 本轮抓取结束 =====")
 

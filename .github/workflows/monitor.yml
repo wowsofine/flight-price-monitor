@@ -78,7 +78,7 @@ jobs:
 
       - name: Run price monitor (one round)
         run: python main.py --once
-        timeout-minutes: 15
+        timeout-minutes: 35
 
       - name: Export latest results to JSON
         run: |

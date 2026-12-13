@@ -149,6 +149,9 @@ def render(q, summary, trend):
             f"</tr>"
         )
 
+    if not summary:
+        rows_html.append(f'<tr><td colspan="{len(platforms)+4}" class="nodata">本轮未获取到有效报价，无法计算最低价。请稍后查看下一轮结果。</td></tr>')
+
     # 往返合计
     ob = [s for s in summary if s["from"] == fc]
     ib = [s for s in summary if s["from"] == tc]

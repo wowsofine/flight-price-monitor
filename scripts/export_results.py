@@ -23,8 +23,8 @@ def main():
     # 找最新的 fetched_at
     latest_ts = con.execute("SELECT MAX(fetched_at) FROM flight_prices").fetchone()[0]
     if not latest_ts:
-        print("No data in DB")
-        return
+        print("NO_RESULTS: no prices returned this round")
+        latest_ts = datetime.utcnow().isoformat(sep=" ", timespec="seconds")
 
     cutoff = (datetime.fromisoformat(latest_ts) - timedelta(minutes=args.window_minutes)).isoformat(sep=" ")
     rows = con.execute(
@@ -68,16 +68,35 @@ def main():
             "best_arrive_time": best["arrive_time"],
         })
 
-    if not summary:
+    if not summary and not Path("config.yaml").is_file():
         print("No results in latest window")
         return
 
-    # 从 summary 推断 query 信息
-    from_codes = list({s["from"] for s in summary})
-    to_codes   = list({s["to"]   for s in summary})
-    platforms  = sorted({r["platform"] for r in results})
-    depart_dates = sorted({s["date"] for s in summary if s["from"] == from_codes[0]})
-    return_dates = sorted({s["date"] for s in summary if s["from"] == to_codes[0]}) if len(to_codes) > 1 else []
+    # 优先使用本轮配置，避免从无序的城市集合推断往返方向。
+    first = summary[0] if summary else {"from": "", "to": ""}
+    query = {
+        "from": {"code": first["from"], "name": first["from"]},
+        "to": {"code": first["to"], "name": first["to"]},
+        "depart_dates": [r["date"] for r in summary if r["from"] == first["from"]],
+        "return_dates": [r["date"] for r in summary if r["from"] == first["to"]],
+        "platforms": sorted({r["platform"] for r in results}),
+        "threshold": 0,
+        "query_time": latest_ts,
+    }
+    if Path("config.yaml").is_file():
+        import yaml
+
+        config = yaml.safe_load(Path("config.yaml").read_text(encoding="utf-8"))
+        outbound, *others = config["routes"]
+        query.update({
+            "from": {"code": outbound["from"], "name": outbound["from_name"]},
+            "to": {"code": outbound["to"], "name": outbound["to_name"]},
+            "depart_dates": outbound["dates"],
+            "return_dates": others[0]["dates"] if others else [],
+            "platforms": config["platforms"],
+            "threshold": outbound["alert_threshold"],
+        })
+        summary.sort(key=lambda r: (r["from"] != outbound["from"], r["date"]))
 
     # 历史 trend_data
     trend: dict = {}
@@ -87,15 +106,7 @@ def main():
     payload = {
         "ok": True,
         "data": {
-            "query": {
-                "from": {"code": from_codes[0], "name": from_codes[0]},
-                "to":   {"code": to_codes[0],   "name": to_codes[0]},
-                "depart_dates": depart_dates,
-                "return_dates": return_dates,
-                "platforms": platforms,
-                "threshold": 0,
-                "query_time": latest_ts,
-            },
+            "query": query,
             "results": results,
             "summary": summary,
             "trend": trend,
