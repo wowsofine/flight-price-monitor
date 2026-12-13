@@ -9,35 +9,35 @@ on:
       from_code:
         description: '出发地三字码 (如 LZO)'
         required: true
-        default: 'LZO'
+        default: 'KMG'
       from_name:
         description: '出发地名称 (如 泸州)'
         required: true
-        default: '泸州'
+        default: '昆明'
       to_code:
         description: '目的地三字码 (如 BJS)'
         required: true
-        default: 'BJS'
+        default: 'WNZ'
       to_name:
         description: '目的地名称 (如 北京)'
         required: true
-        default: '北京'
+        default: '温州'
       depart_dates:
         description: '去程日期, 逗号分隔 (如 2026-09-30,2026-10-01)'
         required: true
-        default: '2026-09-30,2026-10-01,2026-10-02'
+        default: '2027-01-15,2027-01-17,2027-01-19,2027-01-20,2027-01-21'
       return_dates:
         description: '回程日期, 逗号分隔 (可选)'
         required: false
-        default: '2026-10-06'
+        default: '2027-02-20,2027-02-22,2027-02-25,2027-02-28'
       platforms:
         description: '平台: fliggy,tuniu,qunar,tongcheng,ctrip'
         required: false
-        default: 'fliggy,tuniu,qunar,tongcheng'
+        default: 'fliggy,tuniu,qunar,tongcheng,ctrip'
       threshold:
         description: '低价提醒阈值（元）'
         required: false
-        default: '0'
+        default: '650'
 
 permissions:
   contents: write
@@ -65,14 +65,14 @@ jobs:
       - name: Build config from workflow_dispatch or defaults
         run: |
           python scripts/build_config.py \
-            --from-code "${{ github.event.inputs.from_code || 'LZO' }}" \
-            --from-name "${{ github.event.inputs.from_name || '泸州' }}" \
-            --to-code "${{ github.event.inputs.to_code || 'BJS' }}" \
-            --to-name "${{ github.event.inputs.to_name || '北京' }}" \
-            --dates "${{ github.event.inputs.depart_dates || '2026-09-30,2026-10-01,2026-10-02' }}" \
-            --return-dates "${{ github.event.inputs.return_dates || '2026-10-06' }}" \
-            --platforms "${{ github.event.inputs.platforms || 'fliggy,tuniu,qunar,tongcheng' }}" \
-            --threshold "${{ github.event.inputs.threshold || '0' }}" \
+            --from-code "${{ github.event.inputs.from_code || 'KMG' }}" \
+            --from-name "${{ github.event.inputs.from_name || '昆明' }}" \
+            --to-code "${{ github.event.inputs.to_code || 'WNZ' }}" \
+            --to-name "${{ github.event.inputs.to_name || '温州' }}" \
+            --dates "${{ github.event.inputs.depart_dates || '2027-01-15,2027-01-17,2027-01-19,2027-01-20,2027-01-21' }}" \
+            --return-dates "${{ github.event.inputs.return_dates || '2027-02-20,2027-02-22,2027-02-25,2027-02-28' }}" \
+            --platforms "${{ github.event.inputs.platforms || 'fliggy,tuniu,qunar,tongcheng,ctrip' }}" \
+            --threshold "${{ github.event.inputs.threshold || '650' }}" \
             --serverchan-key "${{ secrets.SERVERCHAN_KEY }}" \
             --output config.yaml
 
@@ -100,3 +100,8 @@ jobs:
           git add docs/data/
           git diff --staged --quiet || git commit -m "chore: update price data $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push
+
+      - name: Request GitHub Pages build after bot push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
