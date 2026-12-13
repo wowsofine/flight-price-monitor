@@ -1,0 +1,493 @@
+{
+  "ok": true,
+  "data": {
+    "query": {
+      "from": {
+        "code": "KMG",
+        "name": "昆明"
+      },
+      "to": {
+        "code": "WNZ",
+        "name": "温州"
+      },
+      "depart_dates": [
+        "2027-01-15",
+        "2027-01-17",
+        "2027-01-19",
+        "2027-01-20",
+        "2027-01-21"
+      ],
+      "return_dates": [
+        "2027-02-20",
+        "2027-02-22",
+        "2027-02-25",
+        "2027-02-28"
+      ],
+      "platforms": [
+        "fliggy",
+        "tuniu",
+        "qunar",
+        "tongcheng",
+        "ctrip"
+      ],
+      "threshold": 650,
+      "query_time": "2026-12-13 05:17:43"
+    },
+    "results": [
+      {
+        "platform": "tongcheng",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-15",
+        "price": 400.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:13:44"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-17",
+        "price": 400.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:14:04"
+      },
+      {
+        "platform": "qunar",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-17",
+        "price": 400.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:14:16"
+      },
+      {
+        "platform": "qunar",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-19",
+        "price": 400.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:14:24"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-19",
+        "price": 400.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:14:26"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-20",
+        "price": 400.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:14:47"
+      },
+      {
+        "platform": "qunar",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-20",
+        "price": 400.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:14:55"
+      },
+      {
+        "platform": "qunar",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-21",
+        "price": 400.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:15:09"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-21",
+        "price": 400.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:15:12"
+      },
+      {
+        "platform": "qunar",
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-20",
+        "price": 450.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:16:32"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-20",
+        "price": 450.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:16:38"
+      },
+      {
+        "platform": "qunar",
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-22",
+        "price": 450.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:16:40"
+      },
+      {
+        "platform": "qunar",
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-25",
+        "price": 450.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:16:51"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-22",
+        "price": 450.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:16:57"
+      },
+      {
+        "platform": "qunar",
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-28",
+        "price": 450.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:17:06"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-25",
+        "price": 450.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:17:25"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-28",
+        "price": 450.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 05:17:43"
+      }
+    ],
+    "summary": [
+      {
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-15",
+        "per_platform": {
+          "tongcheng": 400.0
+        },
+        "min_price": 400.0,
+        "best_platform": "tongcheng",
+        "best_flight": "",
+        "best_depart_time": "",
+        "best_arrive_time": ""
+      },
+      {
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-17",
+        "per_platform": {
+          "tongcheng": 400.0,
+          "qunar": 400.0
+        },
+        "min_price": 400.0,
+        "best_platform": "tongcheng",
+        "best_flight": "",
+        "best_depart_time": "",
+        "best_arrive_time": ""
+      },
+      {
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-19",
+        "per_platform": {
+          "qunar": 400.0,
+          "tongcheng": 400.0
+        },
+        "min_price": 400.0,
+        "best_platform": "qunar",
+        "best_flight": "",
+        "best_depart_time": "",
+        "best_arrive_time": ""
+      },
+      {
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-20",
+        "per_platform": {
+          "tongcheng": 400.0,
+          "qunar": 400.0
+        },
+        "min_price": 400.0,
+        "best_platform": "tongcheng",
+        "best_flight": "",
+        "best_depart_time": "",
+        "best_arrive_time": ""
+      },
+      {
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-21",
+        "per_platform": {
+          "qunar": 400.0,
+          "tongcheng": 400.0
+        },
+        "min_price": 400.0,
+        "best_platform": "qunar",
+        "best_flight": "",
+        "best_depart_time": "",
+        "best_arrive_time": ""
+      },
+      {
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-20",
+        "per_platform": {
+          "qunar": 450.0,
+          "tongcheng": 450.0
+        },
+        "min_price": 450.0,
+        "best_platform": "qunar",
+        "best_flight": "",
+        "best_depart_time": "",
+        "best_arrive_time": ""
+      },
+      {
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-22",
+        "per_platform": {
+          "qunar": 450.0,
+          "tongcheng": 450.0
+        },
+        "min_price": 450.0,
+        "best_platform": "qunar",
+        "best_flight": "",
+        "best_depart_time": "",
+        "best_arrive_time": ""
+      },
+      {
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-25",
+        "per_platform": {
+          "qunar": 450.0,
+          "tongcheng": 450.0
+        },
+        "min_price": 450.0,
+        "best_platform": "qunar",
+        "best_flight": "",
+        "best_depart_time": "",
+        "best_arrive_time": ""
+      },
+      {
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-28",
+        "per_platform": {
+          "qunar": 450.0,
+          "tongcheng": 450.0
+        },
+        "min_price": 450.0,
+        "best_platform": "qunar",
+        "best_flight": "",
+        "best_depart_time": "",
+        "best_arrive_time": ""
+      }
+    ],
+    "trend": {
+      "2027-01-15": {
+        "tongcheng": [
+          {
+            "t": "2026-12-13 05:13:44",
+            "v": 400.0
+          }
+        ]
+      },
+      "2027-01-17": {
+        "tongcheng": [
+          {
+            "t": "2026-12-13 05:14:04",
+            "v": 400.0
+          }
+        ],
+        "qunar": [
+          {
+            "t": "2026-12-13 05:14:16",
+            "v": 400.0
+          }
+        ]
+      },
+      "2027-01-19": {
+        "qunar": [
+          {
+            "t": "2026-12-13 05:14:24",
+            "v": 400.0
+          }
+        ],
+        "tongcheng": [
+          {
+            "t": "2026-12-13 05:14:26",
+            "v": 400.0
+          }
+        ]
+      },
+      "2027-01-20": {
+        "tongcheng": [
+          {
+            "t": "2026-12-13 05:14:47",
+            "v": 400.0
+          }
+        ],
+        "qunar": [
+          {
+            "t": "2026-12-13 05:14:55",
+            "v": 400.0
+          }
+        ]
+      },
+      "2027-01-21": {
+        "qunar": [
+          {
+            "t": "2026-12-13 05:15:09",
+            "v": 400.0
+          }
+        ],
+        "tongcheng": [
+          {
+            "t": "2026-12-13 05:15:12",
+            "v": 400.0
+          }
+        ]
+      },
+      "2027-02-20": {
+        "qunar": [
+          {
+            "t": "2026-12-13 05:16:32",
+            "v": 450.0
+          }
+        ],
+        "tongcheng": [
+          {
+            "t": "2026-12-13 05:16:38",
+            "v": 450.0
+          }
+        ]
+      },
+      "2027-02-22": {
+        "qunar": [
+          {
+            "t": "2026-12-13 05:16:40",
+            "v": 450.0
+          }
+        ],
+        "tongcheng": [
+          {
+            "t": "2026-12-13 05:16:57",
+            "v": 450.0
+          }
+        ]
+      },
+      "2027-02-25": {
+        "qunar": [
+          {
+            "t": "2026-12-13 05:16:51",
+            "v": 450.0
+          }
+        ],
+        "tongcheng": [
+          {
+            "t": "2026-12-13 05:17:25",
+            "v": 450.0
+          }
+        ]
+      },
+      "2027-02-28": {
+        "qunar": [
+          {
+            "t": "2026-12-13 05:17:06",
+            "v": 450.0
+          }
+        ],
+        "tongcheng": [
+          {
+            "t": "2026-12-13 05:17:43",
+            "v": 450.0
+          }
+        ]
+      }
+    },
+    "generated_at": "2026-12-13T05:18:49.316490Z"
+  }
+}
