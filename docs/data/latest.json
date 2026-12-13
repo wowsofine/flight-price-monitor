@@ -31,7 +31,7 @@
         "ctrip"
       ],
       "threshold": 650,
-      "query_time": "2026-12-13 05:17:43"
+      "query_time": "2026-12-13 22:42:42"
     },
     "results": [
       {
@@ -44,7 +44,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:13:44"
+        "fetched_at": "2026-12-13 22:38:57"
       },
       {
         "platform": "tongcheng",
@@ -56,7 +56,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:14:04"
+        "fetched_at": "2026-12-13 22:39:21"
       },
       {
         "platform": "qunar",
@@ -68,7 +68,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:14:16"
+        "fetched_at": "2026-12-13 22:39:24"
       },
       {
         "platform": "qunar",
@@ -80,7 +80,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:14:24"
+        "fetched_at": "2026-12-13 22:39:35"
       },
       {
         "platform": "tongcheng",
@@ -92,19 +92,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:14:26"
-      },
-      {
-        "platform": "tongcheng",
-        "from": "KMG",
-        "to": "WNZ",
-        "date": "2027-01-20",
-        "price": 400.0,
-        "airline": "",
-        "flight_no": "",
-        "depart_time": "",
-        "arrive_time": "",
-        "fetched_at": "2026-12-13 05:14:47"
+        "fetched_at": "2026-12-13 22:39:43"
       },
       {
         "platform": "qunar",
@@ -116,7 +104,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:14:55"
+        "fetched_at": "2026-12-13 22:39:45"
       },
       {
         "platform": "qunar",
@@ -128,7 +116,19 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:15:09"
+        "fetched_at": "2026-12-13 22:40:04"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-20",
+        "price": 400.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-13 22:40:09"
       },
       {
         "platform": "tongcheng",
@@ -140,7 +140,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:15:12"
+        "fetched_at": "2026-12-13 22:40:29"
       },
       {
         "platform": "qunar",
@@ -152,7 +152,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:16:32"
+        "fetched_at": "2026-12-13 22:41:14"
       },
       {
         "platform": "tongcheng",
@@ -164,7 +164,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:16:38"
+        "fetched_at": "2026-12-13 22:41:26"
       },
       {
         "platform": "qunar",
@@ -176,7 +176,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:16:40"
+        "fetched_at": "2026-12-13 22:41:32"
       },
       {
         "platform": "qunar",
@@ -188,7 +188,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:16:51"
+        "fetched_at": "2026-12-13 22:41:42"
       },
       {
         "platform": "tongcheng",
@@ -200,7 +200,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:16:57"
+        "fetched_at": "2026-12-13 22:41:50"
       },
       {
         "platform": "qunar",
@@ -212,7 +212,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:17:06"
+        "fetched_at": "2026-12-13 22:42:04"
       },
       {
         "platform": "tongcheng",
@@ -224,7 +224,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:17:25"
+        "fetched_at": "2026-12-13 22:42:14"
       },
       {
         "platform": "tongcheng",
@@ -236,7 +236,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-13 05:17:43"
+        "fetched_at": "2026-12-13 22:42:42"
       }
     ],
     "summary": [
@@ -286,11 +286,11 @@
         "to": "WNZ",
         "date": "2027-01-20",
         "per_platform": {
-          "tongcheng": 400.0,
-          "qunar": 400.0
+          "qunar": 400.0,
+          "tongcheng": 400.0
         },
         "min_price": 400.0,
-        "best_platform": "tongcheng",
+        "best_platform": "qunar",
         "best_flight": "",
         "best_depart_time": "",
         "best_arrive_time": ""
@@ -370,7 +370,7 @@
       "2027-01-15": {
         "tongcheng": [
           {
-            "t": "2026-12-13 05:13:44",
+            "t": "2026-12-13 22:38:57",
             "v": 400.0
           }
         ]
@@ -378,13 +378,13 @@
       "2027-01-17": {
         "tongcheng": [
           {
-            "t": "2026-12-13 05:14:04",
+            "t": "2026-12-13 22:39:21",
             "v": 400.0
           }
         ],
         "qunar": [
           {
-            "t": "2026-12-13 05:14:16",
+            "t": "2026-12-13 22:39:24",
             "v": 400.0
           }
         ]
@@ -392,27 +392,27 @@
       "2027-01-19": {
         "qunar": [
           {
-            "t": "2026-12-13 05:14:24",
+            "t": "2026-12-13 22:39:35",
             "v": 400.0
           }
         ],
         "tongcheng": [
           {
-            "t": "2026-12-13 05:14:26",
+            "t": "2026-12-13 22:39:43",
             "v": 400.0
           }
         ]
       },
       "2027-01-20": {
-        "tongcheng": [
+        "qunar": [
           {
-            "t": "2026-12-13 05:14:47",
+            "t": "2026-12-13 22:39:45",
             "v": 400.0
           }
         ],
-        "qunar": [
+        "tongcheng": [
           {
-            "t": "2026-12-13 05:14:55",
+            "t": "2026-12-13 22:40:09",
             "v": 400.0
           }
         ]
@@ -420,13 +420,13 @@
       "2027-01-21": {
         "qunar": [
           {
-            "t": "2026-12-13 05:15:09",
+            "t": "2026-12-13 22:40:04",
             "v": 400.0
           }
         ],
         "tongcheng": [
           {
-            "t": "2026-12-13 05:15:12",
+            "t": "2026-12-13 22:40:29",
             "v": 400.0
           }
         ]
@@ -434,13 +434,13 @@
       "2027-02-20": {
         "qunar": [
           {
-            "t": "2026-12-13 05:16:32",
+            "t": "2026-12-13 22:41:14",
             "v": 450.0
           }
         ],
         "tongcheng": [
           {
-            "t": "2026-12-13 05:16:38",
+            "t": "2026-12-13 22:41:26",
             "v": 450.0
           }
         ]
@@ -448,13 +448,13 @@
       "2027-02-22": {
         "qunar": [
           {
-            "t": "2026-12-13 05:16:40",
+            "t": "2026-12-13 22:41:32",
             "v": 450.0
           }
         ],
         "tongcheng": [
           {
-            "t": "2026-12-13 05:16:57",
+            "t": "2026-12-13 22:41:50",
             "v": 450.0
           }
         ]
@@ -462,13 +462,13 @@
       "2027-02-25": {
         "qunar": [
           {
-            "t": "2026-12-13 05:16:51",
+            "t": "2026-12-13 22:41:42",
             "v": 450.0
           }
         ],
         "tongcheng": [
           {
-            "t": "2026-12-13 05:17:25",
+            "t": "2026-12-13 22:42:14",
             "v": 450.0
           }
         ]
@@ -476,18 +476,18 @@
       "2027-02-28": {
         "qunar": [
           {
-            "t": "2026-12-13 05:17:06",
+            "t": "2026-12-13 22:42:04",
             "v": 450.0
           }
         ],
         "tongcheng": [
           {
-            "t": "2026-12-13 05:17:43",
+            "t": "2026-12-13 22:42:42",
             "v": 450.0
           }
         ]
       }
     },
-    "generated_at": "2026-12-13T05:18:49.316490Z"
+    "generated_at": "2026-12-13T22:43:30.684572Z"
   }
 }
