@@ -21,15 +21,18 @@ class Alerter:
         self.push_rise_min = push_rise_min
 
     def check_and_alert(self, route: Route, prices: List[FlightPrice]):
-        if not prices:
-            return
-        # 控制台/日志：三平台对比 + 多日期对比
-        self._compare_platforms(route, prices)
-        self._compare_dates(route, prices)
+        regular = [p for p in prices if not p.checked_kg]
+        checked = [p for p in prices if p.checked_kg > 0]
+        self._compare_platforms(route, regular)
+        self._compare_dates(route, regular)
+        for p in checked:
+            self.logger.info("[免费托运] %s->%s %s %s %s %dkg ¥%.0f",
+                             route.from_name, route.to_name, p.depart_date,
+                             p.platform, p.flight_no, p.checked_kg, p.price)
 
-        # 低价阈值提醒
         if route.alert_threshold and route.alert_threshold > 0:
-            self._handle_threshold(route, prices)
+            self._handle_threshold(route, regular)
+            self._handle_threshold(route, checked)
 
     # ---------- 控制台对比 ----------
     def _compare_platforms(self, route: Route, prices: List[FlightPrice]):
@@ -76,6 +79,9 @@ class Alerter:
         for date, bp in sorted(best_by_date.items()):
             route_key = f"{route.from_code}-{route.to_code}-{date}"
 
+            if bp.checked_kg:
+                route_key += "-checked"
+
             if bp.price > route.alert_threshold:
                 # 涨出阈值：清除去抖状态，下次跌破按"首次"重新推
                 if self.storage:
@@ -87,11 +93,12 @@ class Alerter:
 
             # 控制台始终打印当前命中低价的状态
             self.logger.warning(
-                "[低价] %s->%s %s ¥%.0f (阈值¥%.0f, 上次推送¥%s) -> %s",
+                "[%s] %s->%s %s ¥%.0f (阈值¥%.0f, 上次推送¥%s) -> %s",
+                "免费托运低价" if bp.checked_kg else "低价",
                 route.from_name, route.to_name, date,
                 bp.price, route.alert_threshold,
                 f"{last:.0f}" if last else "-",
-                "推送" if should_push else f"跳过({reason})",
+                "未配置通知" if not self.notifier else ("准备推送" if should_push else f"跳过({reason})"),
             )
 
             if should_push and self.notifier:
@@ -125,6 +132,9 @@ class Alerter:
         title = (f"{emoji} {route.from_name}→{route.to_name} {date} "
                  f"¥{p.price:.0f}{diff_txt}")
 
+        if p.checked_kg:
+            title = f"[免费托运 {p.checked_kg}kg] {title}"
+
         # markdown 详细
         view_url = self._build_view_url(route, date, p.platform)
         desp = (
@@ -137,6 +147,8 @@ class Alerter:
             f"- **来源**：{p.platform}\n"
             f"- **抓取时间**：{p.fetched_at}\n"
         )
+        if p.checked_kg:
+            desp += f"- **成人免费托运**：{p.checked_kg} kg，{p.airline} {p.flight_no} {p.depart_time} 出发\n"
         if last is not None:
             desp += f"- **上次推送价**：¥{last:.0f}\n"
         desp += f"\n[👉 在 {p.platform} 查看详情]({view_url})\n"

@@ -42,7 +42,7 @@ class TongchengCrawler(BaseCrawler):
         "CTU": "成都", "SIA": "西安", "CKG": "重庆", "NKG": "南京",
         "WUH": "武汉", "CSX": "长沙", "XMN": "厦门", "SYX": "三亚",
         "HAK": "海口", "LJG": "丽江", "DLU": "大理", "JHG": "西双版纳",
-        "DIG": "香格里拉", "TCZ": "腾冲",
+        "DIG": "香格里拉", "TCZ": "腾冲", "WNZ": "温州",
     }
 
     def login_url(self) -> str:
@@ -73,15 +73,13 @@ class TongchengCrawler(BaseCrawler):
                             pass
                         page.wait_for_timeout(1200)
 
-                    price = self._pick_lowest(captured, page)
+                    quotes = self._quotes(captured, fc, tc, date)
                     self._dump_xhr(captured, f"tongcheng_xhr_{date}")
-                    if price is not None:
-                        results.append(FlightPrice(
-                            platform=self.name,
-                            from_city=from_city, to_city=to_city,
-                            depart_date=date, price=price,
-                        ))
-                        self.logger.info("[tongcheng] %s 最低价 ¥%.0f", date, price)
+                    if quotes:
+                        results.extend(quotes)
+                        self.logger.info("[tongcheng] %s 最低价 ¥%.0f", date, quotes[0].price)
+                        if len(quotes) == 1:
+                            self.logger.info("[tongcheng] %s 未核实到免费托运报价", date)
                     else:
                         self.logger.warning("[tongcheng] %s 未解析到价格", date)
                         self._debug_snapshot(page, f"nopx_{date}")
@@ -90,85 +88,88 @@ class TongchengCrawler(BaseCrawler):
                 self._sleep()
         return results
 
-    def _pick_lowest(self, captured: list, page) -> float | None:
-        prices: list = []
-        for item in captured:
-            prices.extend(self._extract_prices(item.get("text", "")))
-        prices = [p for p in prices if 100 <= p <= 50000]
-        if prices:
-            return float(min(prices))
-        return None
+    @staticmethod
+    def _filters(data, label):
+        # 使用当次同程筛选菜单的分组和选项编码，不能只看航司或行李数字。
+        return {
+            (str(group["ft"]), str(item["fc"]))
+            for key in ("fs", "cfs")
+            for group in data.get(key) or []
+            if isinstance(group, dict) and group.get("ft") is not None
+            for item in group.get("fis") or []
+            if isinstance(item, dict) and item.get("fd") == label and item.get("fc") is not None
+        }
 
     @staticmethod
-    def _extract_prices(text: str) -> list:
-        """解析同程 book1/flights 接口 JSON。
-
-        权威最低价为 data.lp（当前查询日期最低价）。
-        同时遍历 data.fl[] 取每个航班的 atp（含税总价）做交叉校验，
-        但只采纳"有票"航班：lps[].brs[].al（余票数）> 0。
-        注意：data.pc[] 是价格日历，含其它日期价格，必须排除。
-        """
-        if not text:
-            return []
+    def _price(value):
         try:
-            obj = json.loads(text)
-        except Exception:
-            return []
+            price = float(value)
+        except (TypeError, ValueError, OverflowError):
+            return None
+        return price if 100 <= price <= 50000 else None
 
-        data = obj.get("data")
-        if not isinstance(data, dict):
-            return []
+    @staticmethod
+    def _adult_kg(policy):
+        # 同程页面的成人行李规则：brs 中 al 为公斤数，cn 为件数限制。
+        for rule in policy.get("brs") or []:
+            if not isinstance(rule, dict) or str(rule.get("bpt")) != "0":
+                continue
+            if str(rule.get("cn")) == "0":
+                continue
+            weight = str(rule.get("al", ""))
+            if weight.isdecimal() and 0 < int(weight) <= 100:
+                return int(weight)
+        return 0
 
-        prices: list = []
-
-        # 1) 权威字段：当前查询日期最低价
-        lp = data.get("lp")
-        try:
-            lpv = int(float(lp))
-            if 100 <= lpv <= 50000:
-                prices.append(lpv)
-        except Exception:
-            pass
-
-        # 2) 航班列表交叉校验：仅取有余票航班的最低价
-        fl = data.get("fl")
-        if isinstance(fl, list):
-            for flt in fl:
-                if not isinstance(flt, dict):
+    @classmethod
+    def _quotes(cls, captured, fc, tc, date):
+        # 只处理本航线当日列表，排除价格日历及翻页后迟到的响应。
+        for response in reversed(captured):
+            try:
+                obj = json.loads(response.get("text", ""))
+            except (TypeError, ValueError):
+                continue
+            data = obj.get("data") if isinstance(obj, dict) else None
+            if not isinstance(data, dict) or (data.get("d"), data.get("a"), data.get("dd")) != (fc, tc, date):
+                continue
+            bag_flags = cls._filters(data, "含免费托运行李")
+            in_stock = cls._filters(data, "只看有票")
+            lowest = cls._price(data.get("lp"))
+            checked = None
+            for flight in data.get("fl") or []:
+                if not isinstance(flight, dict):
                     continue
-                lps = flt.get("lps")
-                if not isinstance(lps, list):
-                    continue
-                for policy in lps:
+                for policy in flight.get("lps") or []:
                     if not isinstance(policy, dict):
                         continue
-                    atp = policy.get("atp")
-                    has_ticket = TongchengCrawler._has_ticket(policy.get("brs"))
-                    if not has_ticket:
+                    price = cls._price(policy.get("atp"))
+                    if price is None:
                         continue
-                    try:
-                        v = int(float(atp))
-                        if 100 <= v <= 50000:
-                            prices.append(v)
-                    except Exception:
-                        pass
-
-        return prices
-
-    @staticmethod
-    def _has_ticket(brs) -> bool:
-        """brs[].al 为余票数，-1 表示充足，>0 表示有票，0 表示无票。"""
-        if not isinstance(brs, list) or not brs:
-            return True  # 无余票信息时不误杀
-        for b in brs:
-            if isinstance(b, dict):
-                al = b.get("al")
-                try:
-                    if al is None or int(al) != 0:
-                        return True
-                except Exception:
-                    return True
-        return False
+                    flags = {
+                        (str(g.get("ft")), str(code))
+                        for g in policy.get("fs") or [] if isinstance(g, dict)
+                        for code in g.get("fcs") or []
+                    }
+                    if in_stock and flags and not in_stock.intersection(flags):
+                        continue
+                    lowest = min(lowest, price) if lowest is not None else price
+                    if not bag_flags.intersection(flags):
+                        continue
+                    kg = cls._adult_kg(policy)
+                    if not kg or not flight.get("fn"):
+                        continue
+                    if checked is None or (price, -kg) < (checked.price, -checked.checked_kg):
+                        checked = FlightPrice(
+                            cls.name, fc, tc, date, price, checked_kg=kg,
+                            airline=flight.get("asn", ""), flight_no=flight["fn"],
+                            depart_time=flight.get("dst", ""), arrive_time=flight.get("ast", ""),
+                        )
+            if lowest is not None:
+                quotes = [FlightPrice(cls.name, fc, tc, date, lowest)]
+                if checked:
+                    quotes.append(checked)
+                return quotes
+        return []
 
     def _dump_xhr(self, captured: list, tag: str):
         if not self.debug or not captured:

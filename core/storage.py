@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS flight_prices (
     depart_time TEXT,
     arrive_time TEXT,
     fetched_at  TEXT NOT NULL,
-    extra       TEXT
+    extra       TEXT,
+    checked_kg  INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_route_date
     ON flight_prices (from_city, to_city, depart_date, platform);
@@ -54,17 +55,19 @@ class PriceStorage:
     def _init_schema(self):
         with self._conn() as c:
             c.executescript(SCHEMA)
+            if "checked_kg" not in {r["name"] for r in c.execute("PRAGMA table_info(flight_prices)")}:
+                c.execute("ALTER TABLE flight_prices ADD COLUMN checked_kg INTEGER NOT NULL DEFAULT 0")
 
     def save(self, fp: FlightPrice):
         with self._conn() as c:
             c.execute(
                 """INSERT INTO flight_prices
                 (platform, from_city, to_city, depart_date, price,
-                 airline, flight_no, depart_time, arrive_time, fetched_at, extra)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                 airline, flight_no, depart_time, arrive_time, fetched_at, extra, checked_kg)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (fp.platform, fp.from_city, fp.to_city, fp.depart_date, fp.price,
                  fp.airline, fp.flight_no, fp.depart_time, fp.arrive_time,
-                 fp.fetched_at, fp.extra),
+                 fp.fetched_at, fp.extra, fp.checked_kg),
             )
 
     def save_many(self, prices: List[FlightPrice]):
@@ -74,7 +77,7 @@ class PriceStorage:
     def last_lowest(self, from_city: str, to_city: str, depart_date: str,
                     platform: Optional[str] = None) -> Optional[sqlite3.Row]:
         sql = ("SELECT * FROM flight_prices WHERE from_city=? AND to_city=? "
-               "AND depart_date=?")
+               "AND depart_date=? AND checked_kg=0")
         args = [from_city, to_city, depart_date]
         if platform:
             sql += " AND platform=?"

@@ -27,9 +27,12 @@ def main():
         latest_ts = datetime.utcnow().isoformat(sep=" ", timespec="seconds")
 
     cutoff = (datetime.fromisoformat(latest_ts) - timedelta(minutes=args.window_minutes)).isoformat(sep=" ")
+    # 旧数据库只有普通报价。
+    has_bags = any(r[1] == "checked_kg" for r in con.execute("PRAGMA table_info(flight_prices)"))
+    kg_column = "checked_kg" if has_bags else "0"
     rows = con.execute(
         "SELECT platform, from_city, to_city, depart_date, price, airline, "
-        "flight_no, depart_time, arrive_time, fetched_at "
+        f"flight_no, depart_time, arrive_time, fetched_at, {kg_column} "
         "FROM flight_prices WHERE fetched_at >= ? ORDER BY fetched_at",
         (cutoff,),
     ).fetchall()
@@ -37,18 +40,28 @@ def main():
     # 历史走势（近7天）
     hist_rows = con.execute(
         "SELECT from_city, to_city, depart_date, platform, price, fetched_at "
-        "FROM flight_prices WHERE fetched_at >= datetime('now','-7 days') ORDER BY fetched_at"
+        f"FROM flight_prices WHERE {kg_column}=0 AND fetched_at >= datetime('now','-7 days') ORDER BY fetched_at"
     ).fetchall()
     con.close()
 
-    results = [
+    quotes = [
         {
             "platform": r[0], "from": r[1], "to": r[2], "date": r[3],
             "price": r[4], "airline": r[5], "flight_no": r[6],
             "depart_time": r[7], "arrive_time": r[8], "fetched_at": r[9],
+            **({"checked_kg": r[10]} if r[10] else {}),
         }
         for r in rows
     ]
+
+    results = [r for r in quotes if "checked_kg" not in r]
+    checked = {}
+    for r in quotes:
+        if "checked_kg" in r:
+            key = (r["from"], r["to"], r["date"])
+            prev = checked.get(key)
+            if not prev or (r["price"], -r["checked_kg"]) < (prev["price"], -prev["checked_kg"]):
+                checked[key] = r
 
     # 汇总 summary
     routes: dict = {}
@@ -62,6 +75,7 @@ def main():
             "from": fc, "to": tc, "date": d,
             "per_platform": {i["platform"]: i["price"] for i in items},
             "min_price": best["price"],
+            "checked_bag": checked.get((fc, tc, d)),
             "best_platform": best["platform"],
             "best_flight": f"{best['airline']}{best['flight_no']}",
             "best_depart_time": best["depart_time"],
@@ -117,7 +131,7 @@ def main():
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Exported {len(results)} records → {out}")
+    print(f"Exported {len(results)} regular quotes, {len(checked)} with checked baggage → {out}")
 
 
 if __name__ == "__main__":

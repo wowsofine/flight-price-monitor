@@ -18,6 +18,9 @@ class FlightPrice:
     fetched_at: str = field(default_factory=lambda: datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
     extra: str = ""         # 备用字段（JSON 字符串等）
 
+    # 0 代表不限行李的报价，不表示旅客没有免费托运行李。
+    checked_kg: int = 0
+
     def to_dict(self) -> dict:
         return asdict(self)
 

@@ -111,6 +111,56 @@ def e(s):
     return html_mod.escape(str(s))
 
 
+def checked_bag_card(q, summary):
+    if "tongcheng" not in q["platforms"]:
+        return ""
+    lookup = {(s["from"], s["to"], s["date"]): s.get("checked_bag") for s in summary}
+    fc, tc = q["from"]["code"], q["to"]["code"]
+    directions = [
+        ("去程", "tag-d", fc, tc, q["depart_dates"]),
+        ("回程", "tag-r", tc, fc, q["return_dates"]),
+    ]
+    rows, best = [], []
+    for label, tag, start, end, dates in directions:
+        found = []
+        for date in dates:
+            left = f"<td><span class='{tag}'>{label}</span> {e(date)}</td>"
+            fare = lookup.get((start, end, date))
+            if not fare:
+                rows.append(f"<tr>{left}<td colspan='4' class='time'>本轮暂无可核实的免费托运报价</td></tr>")
+                continue
+            found.append(fare)
+            rows.append(
+                f"<tr>{left}<td class='best'>¥{fare['price']:.0f}</td>"
+                f"<td><strong>{fare['checked_kg']} kg</strong></td>"
+                f"<td>{e(fare['airline'])} {e(fare['flight_no'])}</td>"
+                f"<td>{e(fare['depart_time'])} → {e(fare['arrive_time'])}</td></tr>"
+            )
+        if found:
+            best.append(min(found, key=lambda f: (f["price"], -f["checked_kg"])))
+    total = ""
+    if len(best) == 2:
+        out, back = best
+        total = (
+            "<div class='total'><span class='total-lbl'>含免费托运往返最低</span>"
+            f"<span class='total-p'>¥{out['price'] + back['price']:.0f}</span>"
+            f"<span class='total-sub'>去程 {e(out['date'])} · {out['checked_kg']} kg ＋ "
+            f"回程 {e(back['date'])} · {back['checked_kg']} kg</span></div>"
+        )
+    return f"""
+  <section class="card" id="checked-baggage">
+    <h2 class="card-title">含免费托运行李 · 同程</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>航线/日期</th><th>最低价</th><th>成人免费托运</th><th>航班</th><th>起降时间</th></tr></thead>
+        <tbody>{''.join(rows)}</tbody>
+      </table>
+    </div>
+    {total}
+    <p class="time" style="margin-top:12px">只统计同程标注含免费托运且有成人重量额度的票种。去回程额度分别计算，机建和燃油费以结算页为准。</p>
+  </section>"""
+
+
 def render(q, summary, trend):
     fn, fc = q["from"]["name"], q["from"]["code"]
     tn, tc = q["to"]["name"],   q["to"]["code"]
@@ -195,8 +245,9 @@ def render(q, summary, trend):
     <h1>✈️ {e(fn)}（{e(fc)}）⇄ {e(tn)}（{e(tc)}）</h1>
     <div class="sub">机票多平台价格监控 · {e(q['query_time'])} · 数据仅供参考</div>
   </div>
+  {checked_bag_card(q, summary)}
   <div class="card">
-    <div class="card-title">📊 比价结果</div>
+    <div class="card-title">📊 比价结果 · 不限行李条件</div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>航线/日期</th>{ths}<th>最低价</th><th>最低价航班</th><th>起降时间</th></tr></thead>
