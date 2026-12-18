@@ -31,7 +31,7 @@
         "ctrip"
       ],
       "threshold": 650,
-      "query_time": "2026-12-18 06:20:38"
+      "query_time": "2026-12-18 13:44:58"
     },
     "results": [
       {
@@ -44,7 +44,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 06:16:51"
+        "fetched_at": "2026-12-18 13:40:20"
       },
       {
         "platform": "tongcheng",
@@ -56,19 +56,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 06:17:12"
-      },
-      {
-        "platform": "qunar",
-        "from": "KMG",
-        "to": "WNZ",
-        "date": "2027-01-17",
-        "price": 380.0,
-        "airline": "",
-        "flight_no": "",
-        "depart_time": "",
-        "arrive_time": "",
-        "fetched_at": "2026-12-18 06:17:18"
+        "fetched_at": "2026-12-18 13:40:39"
       },
       {
         "platform": "tongcheng",
@@ -80,7 +68,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 06:17:39"
+        "fetched_at": "2026-12-18 13:40:57"
       },
       {
         "platform": "tongcheng",
@@ -92,19 +80,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 06:18:00"
-      },
-      {
-        "platform": "qunar",
-        "from": "KMG",
-        "to": "WNZ",
-        "date": "2027-01-20",
-        "price": 380.0,
-        "airline": "",
-        "flight_no": "",
-        "depart_time": "",
-        "arrive_time": "",
-        "fetched_at": "2026-12-18 06:18:12"
+        "fetched_at": "2026-12-18 13:41:19"
       },
       {
         "platform": "tongcheng",
@@ -116,7 +92,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 06:18:23"
+        "fetched_at": "2026-12-18 13:41:43"
       },
       {
         "platform": "tongcheng",
@@ -128,19 +104,19 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 06:19:31"
+        "fetched_at": "2026-12-18 13:43:47"
       },
       {
         "platform": "tongcheng",
         "from": "WNZ",
         "to": "KMG",
         "date": "2027-02-22",
-        "price": 450.0,
+        "price": 500.0,
         "airline": "",
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 06:19:52"
+        "fetched_at": "2026-12-18 13:44:12"
       },
       {
         "platform": "tongcheng",
@@ -152,7 +128,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 06:20:18"
+        "fetched_at": "2026-12-18 13:44:35"
       },
       {
         "platform": "tongcheng",
@@ -164,7 +140,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 06:20:38"
+        "fetched_at": "2026-12-18 13:44:58"
       }
     ],
     "summary": [
@@ -186,7 +162,7 @@
           "flight_no": "KY3201",
           "depart_time": "18:10",
           "arrive_time": "20:50",
-          "fetched_at": "2026-12-18 06:16:51",
+          "fetched_at": "2026-12-18 13:40:20",
           "checked_kg": 20
         },
         "best_platform": "tongcheng",
@@ -199,8 +175,7 @@
         "to": "WNZ",
         "date": "2027-01-17",
         "per_platform": {
-          "tongcheng": 380.0,
-          "qunar": 380.0
+          "tongcheng": 380.0
         },
         "min_price": 380.0,
         "checked_bag": {
@@ -213,7 +188,7 @@
           "flight_no": "KY3201",
           "depart_time": "18:10",
           "arrive_time": "20:50",
-          "fetched_at": "2026-12-18 06:17:12",
+          "fetched_at": "2026-12-18 13:40:39",
           "checked_kg": 20
         },
         "best_platform": "tongcheng",
@@ -239,7 +214,7 @@
           "flight_no": "KY3201",
           "depart_time": "18:10",
           "arrive_time": "20:50",
-          "fetched_at": "2026-12-18 06:17:39",
+          "fetched_at": "2026-12-18 13:40:57",
           "checked_kg": 20
         },
         "best_platform": "tongcheng",
@@ -252,8 +227,7 @@
         "to": "WNZ",
         "date": "2027-01-20",
         "per_platform": {
-          "tongcheng": 380.0,
-          "qunar": 380.0
+          "tongcheng": 380.0
         },
         "min_price": 380.0,
         "checked_bag": {
@@ -266,7 +240,7 @@
           "flight_no": "KY3201",
           "depart_time": "18:10",
           "arrive_time": "20:50",
-          "fetched_at": "2026-12-18 06:18:00",
+          "fetched_at": "2026-12-18 13:41:19",
           "checked_kg": 20
         },
         "best_platform": "tongcheng",
@@ -292,7 +266,7 @@
           "flight_no": "KY3201",
           "depart_time": "18:10",
           "arrive_time": "20:50",
-          "fetched_at": "2026-12-18 06:18:23",
+          "fetched_at": "2026-12-18 13:41:43",
           "checked_kg": 20
         },
         "best_platform": "tongcheng",
@@ -318,7 +292,7 @@
           "flight_no": "DR6592",
           "depart_time": "19:15",
           "arrive_time": "22:30",
-          "fetched_at": "2026-12-18 06:19:31",
+          "fetched_at": "2026-12-18 13:43:47",
           "checked_kg": 10
         },
         "best_platform": "tongcheng",
@@ -331,9 +305,9 @@
         "to": "KMG",
         "date": "2027-02-22",
         "per_platform": {
-          "tongcheng": 450.0
+          "tongcheng": 500.0
         },
-        "min_price": 450.0,
+        "min_price": 500.0,
         "checked_bag": {
           "platform": "tongcheng",
           "from": "WNZ",
@@ -344,7 +318,7 @@
           "flight_no": "DR6592",
           "depart_time": "19:15",
           "arrive_time": "22:30",
-          "fetched_at": "2026-12-18 06:19:52",
+          "fetched_at": "2026-12-18 13:44:12",
           "checked_kg": 10
         },
         "best_platform": "tongcheng",
@@ -370,7 +344,7 @@
           "flight_no": "DR6592",
           "depart_time": "19:15",
           "arrive_time": "22:30",
-          "fetched_at": "2026-12-18 06:20:18",
+          "fetched_at": "2026-12-18 13:44:35",
           "checked_kg": 10
         },
         "best_platform": "tongcheng",
@@ -396,7 +370,7 @@
           "flight_no": "DR6592",
           "depart_time": "19:15",
           "arrive_time": "22:30",
-          "fetched_at": "2026-12-18 06:20:38",
+          "fetched_at": "2026-12-18 13:44:58",
           "checked_kg": 10
         },
         "best_platform": "tongcheng",
@@ -409,7 +383,7 @@
       "2027-01-15": {
         "tongcheng": [
           {
-            "t": "2026-12-18 06:16:51",
+            "t": "2026-12-18 13:40:20",
             "v": 380.0
           }
         ]
@@ -417,13 +391,7 @@
       "2027-01-17": {
         "tongcheng": [
           {
-            "t": "2026-12-18 06:17:12",
-            "v": 380.0
-          }
-        ],
-        "qunar": [
-          {
-            "t": "2026-12-18 06:17:18",
+            "t": "2026-12-18 13:40:39",
             "v": 380.0
           }
         ]
@@ -431,7 +399,7 @@
       "2027-01-19": {
         "tongcheng": [
           {
-            "t": "2026-12-18 06:17:39",
+            "t": "2026-12-18 13:40:57",
             "v": 400.0
           }
         ]
@@ -439,13 +407,7 @@
       "2027-01-20": {
         "tongcheng": [
           {
-            "t": "2026-12-18 06:18:00",
-            "v": 380.0
-          }
-        ],
-        "qunar": [
-          {
-            "t": "2026-12-18 06:18:12",
+            "t": "2026-12-18 13:41:19",
             "v": 380.0
           }
         ]
@@ -453,7 +415,7 @@
       "2027-01-21": {
         "tongcheng": [
           {
-            "t": "2026-12-18 06:18:23",
+            "t": "2026-12-18 13:41:43",
             "v": 400.0
           }
         ]
@@ -461,7 +423,7 @@
       "2027-02-20": {
         "tongcheng": [
           {
-            "t": "2026-12-18 06:19:31",
+            "t": "2026-12-18 13:43:47",
             "v": 500.0
           }
         ]
@@ -469,15 +431,15 @@
       "2027-02-22": {
         "tongcheng": [
           {
-            "t": "2026-12-18 06:19:52",
-            "v": 450.0
+            "t": "2026-12-18 13:44:12",
+            "v": 500.0
           }
         ]
       },
       "2027-02-25": {
         "tongcheng": [
           {
-            "t": "2026-12-18 06:20:18",
+            "t": "2026-12-18 13:44:35",
             "v": 500.0
           }
         ]
@@ -485,12 +447,12 @@
       "2027-02-28": {
         "tongcheng": [
           {
-            "t": "2026-12-18 06:20:38",
+            "t": "2026-12-18 13:44:58",
             "v": 500.0
           }
         ]
       }
     },
-    "generated_at": "2026-12-18T06:21:58.759651Z"
+    "generated_at": "2026-12-18T13:45:51.859270Z"
   }
 }
