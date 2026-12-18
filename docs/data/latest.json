@@ -31,7 +31,7 @@
         "ctrip"
       ],
       "threshold": 650,
-      "query_time": "2026-12-18 13:44:58"
+      "query_time": "2026-12-18 22:48:52"
     },
     "results": [
       {
@@ -44,7 +44,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 13:40:20"
+        "fetched_at": "2026-12-18 22:44:20"
       },
       {
         "platform": "tongcheng",
@@ -56,7 +56,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 13:40:39"
+        "fetched_at": "2026-12-18 22:44:48"
       },
       {
         "platform": "tongcheng",
@@ -68,7 +68,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 13:40:57"
+        "fetched_at": "2026-12-18 22:45:15"
       },
       {
         "platform": "tongcheng",
@@ -80,7 +80,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 13:41:19"
+        "fetched_at": "2026-12-18 22:45:34"
       },
       {
         "platform": "tongcheng",
@@ -92,7 +92,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 13:41:43"
+        "fetched_at": "2026-12-18 22:45:54"
       },
       {
         "platform": "tongcheng",
@@ -104,7 +104,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 13:43:47"
+        "fetched_at": "2026-12-18 22:47:45"
       },
       {
         "platform": "tongcheng",
@@ -116,7 +116,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 13:44:12"
+        "fetched_at": "2026-12-18 22:48:05"
       },
       {
         "platform": "tongcheng",
@@ -128,7 +128,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 13:44:35"
+        "fetched_at": "2026-12-18 22:48:30"
       },
       {
         "platform": "tongcheng",
@@ -140,7 +140,7 @@
         "flight_no": "",
         "depart_time": "",
         "arrive_time": "",
-        "fetched_at": "2026-12-18 13:44:58"
+        "fetched_at": "2026-12-18 22:48:52"
       }
     ],
     "summary": [
@@ -162,7 +162,7 @@
           "flight_no": "KY3201",
           "depart_time": "18:10",
           "arrive_time": "20:50",
-          "fetched_at": "2026-12-18 13:40:20",
+          "fetched_at": "2026-12-18 22:44:20",
           "checked_kg": 20
         },
         "best_platform": "tongcheng",
@@ -188,7 +188,7 @@
           "flight_no": "KY3201",
           "depart_time": "18:10",
           "arrive_time": "20:50",
-          "fetched_at": "2026-12-18 13:40:39",
+          "fetched_at": "2026-12-18 22:44:48",
           "checked_kg": 20
         },
         "best_platform": "tongcheng",
@@ -214,7 +214,7 @@
           "flight_no": "KY3201",
           "depart_time": "18:10",
           "arrive_time": "20:50",
-          "fetched_at": "2026-12-18 13:40:57",
+          "fetched_at": "2026-12-18 22:45:15",
           "checked_kg": 20
         },
         "best_platform": "tongcheng",
@@ -240,7 +240,7 @@
           "flight_no": "KY3201",
           "depart_time": "18:10",
           "arrive_time": "20:50",
-          "fetched_at": "2026-12-18 13:41:19",
+          "fetched_at": "2026-12-18 22:45:34",
           "checked_kg": 20
         },
         "best_platform": "tongcheng",
@@ -266,7 +266,7 @@
           "flight_no": "KY3201",
           "depart_time": "18:10",
           "arrive_time": "20:50",
-          "fetched_at": "2026-12-18 13:41:43",
+          "fetched_at": "2026-12-18 22:45:54",
           "checked_kg": 20
         },
         "best_platform": "tongcheng",
@@ -292,7 +292,7 @@
           "flight_no": "DR6592",
           "depart_time": "19:15",
           "arrive_time": "22:30",
-          "fetched_at": "2026-12-18 13:43:47",
+          "fetched_at": "2026-12-18 22:47:45",
           "checked_kg": 10
         },
         "best_platform": "tongcheng",
@@ -318,7 +318,7 @@
           "flight_no": "DR6592",
           "depart_time": "19:15",
           "arrive_time": "22:30",
-          "fetched_at": "2026-12-18 13:44:12",
+          "fetched_at": "2026-12-18 22:48:05",
           "checked_kg": 10
         },
         "best_platform": "tongcheng",
@@ -344,7 +344,7 @@
           "flight_no": "DR6592",
           "depart_time": "19:15",
           "arrive_time": "22:30",
-          "fetched_at": "2026-12-18 13:44:35",
+          "fetched_at": "2026-12-18 22:48:30",
           "checked_kg": 10
         },
         "best_platform": "tongcheng",
@@ -370,7 +370,7 @@
           "flight_no": "DR6592",
           "depart_time": "19:15",
           "arrive_time": "22:30",
-          "fetched_at": "2026-12-18 13:44:58",
+          "fetched_at": "2026-12-18 22:48:52",
           "checked_kg": 10
         },
         "best_platform": "tongcheng",
@@ -383,7 +383,7 @@
       "2027-01-15": {
         "tongcheng": [
           {
-            "t": "2026-12-18 13:40:20",
+            "t": "2026-12-18 22:44:20",
             "v": 380.0
           }
         ]
@@ -391,7 +391,7 @@
       "2027-01-17": {
         "tongcheng": [
           {
-            "t": "2026-12-18 13:40:39",
+            "t": "2026-12-18 22:44:48",
             "v": 380.0
           }
         ]
@@ -399,7 +399,7 @@
       "2027-01-19": {
         "tongcheng": [
           {
-            "t": "2026-12-18 13:40:57",
+            "t": "2026-12-18 22:45:15",
             "v": 400.0
           }
         ]
@@ -407,7 +407,7 @@
       "2027-01-20": {
         "tongcheng": [
           {
-            "t": "2026-12-18 13:41:19",
+            "t": "2026-12-18 22:45:34",
             "v": 380.0
           }
         ]
@@ -415,7 +415,7 @@
       "2027-01-21": {
         "tongcheng": [
           {
-            "t": "2026-12-18 13:41:43",
+            "t": "2026-12-18 22:45:54",
             "v": 400.0
           }
         ]
@@ -423,7 +423,7 @@
       "2027-02-20": {
         "tongcheng": [
           {
-            "t": "2026-12-18 13:43:47",
+            "t": "2026-12-18 22:47:45",
             "v": 500.0
           }
         ]
@@ -431,7 +431,7 @@
       "2027-02-22": {
         "tongcheng": [
           {
-            "t": "2026-12-18 13:44:12",
+            "t": "2026-12-18 22:48:05",
             "v": 500.0
           }
         ]
@@ -439,7 +439,7 @@
       "2027-02-25": {
         "tongcheng": [
           {
-            "t": "2026-12-18 13:44:35",
+            "t": "2026-12-18 22:48:30",
             "v": 500.0
           }
         ]
@@ -447,12 +447,12 @@
       "2027-02-28": {
         "tongcheng": [
           {
-            "t": "2026-12-18 13:44:58",
+            "t": "2026-12-18 22:48:52",
             "v": 500.0
           }
         ]
       }
     },
-    "generated_at": "2026-12-18T13:45:51.859270Z"
+    "generated_at": "2026-12-18T22:50:15.024393Z"
   }
 }
