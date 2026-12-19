@@ -25,6 +25,8 @@ class Alerter:
     def check_and_alert(self, route: Route, prices: List[FlightPrice]):
         regular = [p for p in prices if not p.checked_kg]
         checked = [p for p in prices if p.checked_kg > 0]
+        checked_under_20 = [p for p in checked if p.checked_kg < 20]
+        checked_20_plus = [p for p in checked if p.checked_kg >= 20]
         self._compare_platforms(route, regular)
         self._compare_dates(route, regular)
         for p in checked:
@@ -35,7 +37,9 @@ class Alerter:
         if route.alert_threshold and route.alert_threshold > 0:
             if self.notify_regular:
                 self._handle_threshold(route, regular)
-            self._handle_threshold(route, checked)
+            # 分开保存状态，避免已有 10kg 票时同价出现 20kg 票却不提醒。
+            self._handle_threshold(route, checked_under_20, state_suffix="-checked-under20")
+            self._handle_threshold(route, checked_20_plus, state_suffix="-checked20plus")
 
     # ---------- 控制台对比 ----------
     def _compare_platforms(self, route: Route, prices: List[FlightPrice]):
@@ -71,7 +75,7 @@ class Alerter:
         )
 
     # ---------- 阈值提醒 + 推送 ----------
-    def _handle_threshold(self, route: Route, prices: List[FlightPrice]):
+    def _handle_threshold(self, route: Route, prices: List[FlightPrice], state_suffix: str = ""):
         # 按日期取最低
         best_by_date = {}
         for p in prices:
@@ -84,6 +88,7 @@ class Alerter:
 
             if bp.checked_kg:
                 route_key += "-checked"
+            route_key += state_suffix
 
             if bp.price > route.alert_threshold:
                 # 涨出阈值：清除去抖状态，下次跌破按"首次"重新推

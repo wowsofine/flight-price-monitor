@@ -75,6 +75,17 @@ class CheckedBaggageTests(unittest.TestCase):
             self.assertEqual(sender.send.call_count, 1)
             self.assertIn("免费托运 10kg", sender.send.call_args.args[0])
 
+    def test_20kg_upgrade_has_a_separate_alert(self):
+        route = Route("KMG", "昆明", "WNZ", "温州", [DATE], 650)
+        with tempfile.TemporaryDirectory() as tmp:
+            db = PriceStorage(str(Path(tmp) / "prices.db"))
+            sender = Mock()
+            alerter = Alerter(logging.getLogger(), sender, db, notify_regular=False)
+            alerter.check_and_alert(route, parse(policy(400, ["6", "48"], 10)))
+            alerter.check_and_alert(route, parse(policy(400, ["6", "48"], 20)))
+            self.assertEqual(sender.send.call_count, 2)
+            self.assertIn("免费托运 20kg", sender.send.call_args.args[0])
+
     def test_export_and_round_trip(self):
         with tempfile.TemporaryDirectory() as tmp:
             db = PriceStorage(str(Path(tmp) / "prices.db"))
