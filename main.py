@@ -97,6 +97,7 @@ def main():
         storage=storage,
         push_drop_min=float(notify_cfg.get("push_drop_min", 30)),
         push_rise_min=float(notify_cfg.get("push_rise_min", 50)),
+        notify_regular=bool(notify_cfg.get("notify_regular", True)),
     )
 
     # ---- 登录模式 ----

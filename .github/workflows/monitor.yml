@@ -97,7 +97,9 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # 保留 SQLite 中的 alert_state，避免每轮 Actions 都重复推送同一票价。
           git add docs/data/
+          git add -f data/prices.db
           git diff --staged --quiet || git commit -m "chore: update price data $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push
 

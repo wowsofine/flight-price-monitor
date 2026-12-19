@@ -7,7 +7,8 @@ from .models import FlightPrice, Route
 
 class Alerter:
     def __init__(self, logger: logging.Logger, notifier=None, storage=None,
-                 push_drop_min: float = 30, push_rise_min: float = 50):
+                 push_drop_min: float = 30, push_rise_min: float = 50,
+                 notify_regular: bool = True):
         """
         notifier:        推送器（None 表示不推送）
         storage:         用于读写 alert_state（去抖）
@@ -19,6 +20,7 @@ class Alerter:
         self.storage = storage
         self.push_drop_min = push_drop_min
         self.push_rise_min = push_rise_min
+        self.notify_regular = notify_regular
 
     def check_and_alert(self, route: Route, prices: List[FlightPrice]):
         regular = [p for p in prices if not p.checked_kg]
@@ -31,7 +33,8 @@ class Alerter:
                              p.platform, p.flight_no, p.checked_kg, p.price)
 
         if route.alert_threshold and route.alert_threshold > 0:
-            self._handle_threshold(route, regular)
+            if self.notify_regular:
+                self._handle_threshold(route, regular)
             self._handle_threshold(route, checked)
 
     # ---------- 控制台对比 ----------

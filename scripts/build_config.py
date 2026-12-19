@@ -73,6 +73,7 @@ def main():
         "notifier:",
         "  push_drop_min: 30",
         "  push_rise_min: 50",
+        "  notify_regular: false",
         "  serverchan:",
         f"    enabled: {'true' if args.serverchan_key else 'false'}",
         f'    send_key: "{args.serverchan_key}"',

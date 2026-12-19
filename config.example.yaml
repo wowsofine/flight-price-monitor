@@ -52,6 +52,7 @@ output:
 notifier:
   push_drop_min: 30            # 较上次推送价 降幅 ≥ 此值 才再推
   push_rise_min: 50            # 涨幅 ≥ 此值 才再推
+  notify_regular: true         # 是否推送不限行李报价，false 时只推含免费托运行李票
   serverchan:
     enabled: false
     send_key: ""               # 在 https://sct.ftqq.com/ 注册后填入你的 SendKey
