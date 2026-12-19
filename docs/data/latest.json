@@ -31,7 +31,7 @@
         "ctrip"
       ],
       "threshold": 650,
-      "query_time": "2026-12-19 07:13:31"
+      "query_time": "2026-12-19 07:38:56"
     },
     "results": [
       {
@@ -141,6 +141,114 @@
         "depart_time": "",
         "arrive_time": "",
         "fetched_at": "2026-12-19 07:13:31"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-15",
+        "price": 380.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-19 07:34:15"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-17",
+        "price": 380.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-19 07:34:42"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-19",
+        "price": 400.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-19 07:35:08"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-20",
+        "price": 380.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-19 07:35:36"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "KMG",
+        "to": "WNZ",
+        "date": "2027-01-21",
+        "price": 400.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-19 07:35:58"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-20",
+        "price": 500.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-19 07:37:42"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-22",
+        "price": 500.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-19 07:38:09"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-25",
+        "price": 500.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-19 07:38:30"
+      },
+      {
+        "platform": "tongcheng",
+        "from": "WNZ",
+        "to": "KMG",
+        "date": "2027-02-28",
+        "price": 500.0,
+        "airline": "",
+        "flight_no": "",
+        "depart_time": "",
+        "arrive_time": "",
+        "fetched_at": "2026-12-19 07:38:56"
       }
     ],
     "summary": [
@@ -385,6 +493,10 @@
           {
             "t": "2026-12-19 07:09:47",
             "v": 380.0
+          },
+          {
+            "t": "2026-12-19 07:34:15",
+            "v": 380.0
           }
         ]
       },
@@ -392,6 +504,10 @@
         "tongcheng": [
           {
             "t": "2026-12-19 07:10:06",
+            "v": 380.0
+          },
+          {
+            "t": "2026-12-19 07:34:42",
             "v": 380.0
           }
         ]
@@ -401,6 +517,10 @@
           {
             "t": "2026-12-19 07:10:29",
             "v": 400.0
+          },
+          {
+            "t": "2026-12-19 07:35:08",
+            "v": 400.0
           }
         ]
       },
@@ -408,6 +528,10 @@
         "tongcheng": [
           {
             "t": "2026-12-19 07:10:58",
+            "v": 380.0
+          },
+          {
+            "t": "2026-12-19 07:35:36",
             "v": 380.0
           }
         ]
@@ -417,6 +541,10 @@
           {
             "t": "2026-12-19 07:11:26",
             "v": 400.0
+          },
+          {
+            "t": "2026-12-19 07:35:58",
+            "v": 400.0
           }
         ]
       },
@@ -424,6 +552,10 @@
         "tongcheng": [
           {
             "t": "2026-12-19 07:12:32",
+            "v": 500.0
+          },
+          {
+            "t": "2026-12-19 07:37:42",
             "v": 500.0
           }
         ]
@@ -433,6 +565,10 @@
           {
             "t": "2026-12-19 07:12:51",
             "v": 500.0
+          },
+          {
+            "t": "2026-12-19 07:38:09",
+            "v": 500.0
           }
         ]
       },
@@ -440,6 +576,10 @@
         "tongcheng": [
           {
             "t": "2026-12-19 07:13:12",
+            "v": 500.0
+          },
+          {
+            "t": "2026-12-19 07:38:30",
             "v": 500.0
           }
         ]
@@ -449,10 +589,14 @@
           {
             "t": "2026-12-19 07:13:31",
             "v": 500.0
+          },
+          {
+            "t": "2026-12-19 07:38:56",
+            "v": 500.0
           }
         ]
       }
     },
-    "generated_at": "2026-12-19T07:14:51.335083Z"
+    "generated_at": "2026-12-19T07:40:03.432009Z"
   }
 }
